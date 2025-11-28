@@ -26,3 +26,52 @@ Project root has [`index.js`](/index.js) file. It simulates a simple app that ru
 Email us your Github repo. We expect meaningful git commits, ideally one commit per exercise with commit messages clearly communicating the intent.
 
 In case you deploy it to any cloud platforms, please send us instructions & relevant IAM user credentials.
+
+## Prerequisites
+
+Docker & Docker Compose installed
+Terraform installed
+AWS credentials configured (for IaC)
+
+## Running Locally
+
+```bash
+npm install
+node index.js
+```
+
+## Docker Setup
+### Build Image
+```bash
+docker build -t test-devops:latest .
+```
+### Run Container
+```bash
+docker run -d --name devops-app -p 3000:3000 test-devops:latest
+```
+
+## Docker Compose Setup
+### Start Services
+```bash
+docker-compose up -d
+```
+### Stop Services
+```bash
+docker-compose down
+```
+### Environment Support
+NODE_ENV can be set to development, test, or production in Dockerfile or Compose.
+
+## Infrastructure as Code
+### Initialize
+```bash
+terraform init
+```
+### Plan
+```bash
+terraform plan
+```
+### Apply
+```bash
+terraform apply
+```
